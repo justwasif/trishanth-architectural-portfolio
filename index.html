@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Trishanth Naik Katrovath — Architectural Portfolio 2026-27</title>
+<style>
+@page {
+  size: 297mm 210mm;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+:root {
+  --bg: #F6F4EF;
+  --paper: #FFFFFF;
+  --ink: #1B1A18;
+  --muted: #6A655E;
+  --light: #9B958C;
+  --rule: #DAD4C9;
+  --rule-dark: #2B2926;
+  --terra: #AD5838;
+  --terra-soft: #F2E8E2;
+  --warm-card: #EFECE5;
+  --font-sans: 'TeX Gyre Heros', 'Helvetica Neue', 'Adwaita Sans', 'Liberation Sans', Arial, sans-serif;
+  --font-disp: 'TeX Gyre Adventor', 'TeX Gyre Heros', 'Helvetica Neue', sans-serif;
+  --font-mono: 'Liberation Mono', 'DejaVu Sans Mono', monospace;
+}
+body {
+  background: #222;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  line-height: 1.45;
+  font-size: 8.6pt;
+}
+.page {
+  width: 297mm;
+  height: 210mm;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+  padding: 9.5mm 12mm 9mm 12mm;
+}
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Running Header & Footer */
+.hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 0.45pt solid var(--rule);
+  padding-bottom: 2.2mm;
+  margin-bottom: 4.5mm;
+  font-size: 6.7pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.hdr .sep { color: var(--terra); margin: 0 2mm; }
+.hdr-r { color: var(--ink); font-weight: 700; }
+
+.ftr {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 0.45pt solid var(--rule);
+  padding-top: 2mm;
+  margin-top: auto;
+  font-size: 6.6pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.ftr-c { color: var(--light); letter-spacing: 0.08em; }
+.pg-cur { color: var(--ink); font-weight: 700; font-size: 7.6pt; }
+.pg-tot { color: var(--light); }
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 2.5mm;
+}
+
+/* Typography Helpers */
+.kicker {
+  font-size: 6.8pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terra);
+  font-weight: 700;
+  margin-bottom: 1.5mm;
+}
+.h1 {
+  font-family: var(--font-disp);
+  font-size: 21pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+.h2 {
+  font-family: var(--font-disp);
+  font-size: 13.5pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.h3 {
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 1.8mm;
+}
+.lead {
+  font-size: 9.2pt;
+  line-height: 1.52;
+  color: #35332F;
+}
+.small {
+  font-size: 7.4pt;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 6.9pt;
+}
+.rule-h {
+  height: 0.5pt;
+  background: var(--rule);
+  margin: 3mm 0;
+}
+.rule-terra {
+  width: 14mm;
+  height: 1.2pt;
+  background: var(--terra);
+  margin: 2.5mm 0 3.5mm 0;
+}
+
+/* Swiss Grid Layouts */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4.5mm;
+  height: 100%;
+  min-height: 0;
+}
+.col-3 { grid-column: span 3; display: flex; flex-direction: column; min-height: 0; }
+.col-4 { grid-column: span 4; display: flex; flex-direction: column; min-height: 0; }
+.col-5 { grid-column: span 5; display: flex; flex-direction: column; min-height: 0; }
+.col-6 { grid-column: span 6; display: flex; flex-direction: column; min-height: 0; }
+.col-7 { grid-column: span 7; display: flex; flex-direction: column; min-height: 0; }
+.col-8 { grid-column: span 8; display: flex; flex-direction: column; min-height: 0; }
+.col-9 { grid-column: span 9; display: flex; flex-direction: column; min-height: 0; }
+.col-12 { grid-column: span 12; display: flex; flex-direction: column; min-height: 0; }
+
+/* Architectural Drawing / Image Plate */
+.plate {
+  background: var(--paper);
+  border: 0.5pt solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.plate-canvas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5mm;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+.plate-canvas.tight { padding: 1.2mm; }
+.plate-canvas.photo { padding: 0; background: #EAE6DF; }
+.plate-canvas img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.plate-canvas.photo img.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.plate-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.45pt solid var(--rule);
+  padding: 1.5mm 2.8mm;
+  background: #FAF9F6;
+  font-size: 6.4pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.plate-bar strong { color: var(--ink); font-weight: 700; }
+.plate-bar .scale-tag {
+  color: var(--terra);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+/* Metadata & Spec Tables */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.2pt;
+}
+.spec-table th {
+  text-align: left;
+  font-size: 6.3pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 0.8pt solid var(--ink);
+  padding: 1.2mm 1.5mm;
+  font-weight: 700;
+}
+.spec-table td {
+  padding: 1.15mm 1.5mm;
+  border-bottom: 0.35pt solid var(--rule);
+  color: var(--ink);
+  vertical-align: top;
+}
+.spec-table td.num { text-align: right; font-family: var(--font-mono); font-size: 6.9pt; }
+.spec-table tr.hl td { background: var(--terra-soft); font-weight: 700; }
+
+/* Stat Strip */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2mm;
+}
+.stat-box {
+  border-top: 1pt solid var(--ink);
+  padding-top: 1.5mm;
+}
+.stat-val {
+  font-family: var(--font-disp);
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.stat-lbl {
+  font-size: 6.1pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.6mm;
+}
+
+/* Badges / Tags */
+.tag-row { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-top: 2mm; }
+.tag {
+  font-size: 6.2pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8mm 2mm;
+  border: 0.45pt solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
+.tag.primary {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+  color: var(--terra);
+  font-weight: 700;
+}
+
+/* Skill Bars */
+.skill-row { margin-bottom: 2.3mm; }
+.skill-top { display: flex; justify-content: space-between; font-size: 7.4pt; margin-bottom: 0.8mm; }
+.skill-name { font-weight: 700; color: var(--ink); }
+.skill-lvl { color: var(--muted); font-size: 6.6pt; text-transform: uppercase; letter-spacing: 0.08em; }
+.skill-track { height: 2.2pt; background: var(--rule); width: 100%; }
+.skill-fill { height: 100%; background: var(--ink); }
+.skill-fill.terra { background: var(--terra); }
+
+/* Placeholder Frame */
+.placeholder-box {
+  background: #F1EEE8;
+  border: 0.7pt dashed #B8B1A6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5mm;
+  flex: 1;
+  min-height: 0;
+}
+.ph-code {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  letter-spacing: 0.12em;
+  color: var(--terra);
+  margin-bottom: 1.5mm;
+  text-transform: uppercase;
+}
+.ph-title {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1mm;
+}
+.ph-sub {
+  font-size: 7pt;
+  color: var(--muted);
+  max-width: 68mm;
+}
+
+/* Cover Page Specific */
+.page-cover {
+  padding: 0;
+  background: var(--bg);
+}
+.cover-wrap {
+  display: grid;
+  grid-template-columns: 108mm 189mm;
+  width: 100%;
+  height: 100%;
+}
+.cover-left {
+  background: #1B1A18;
+  color: #F6F4EF;
+  padding: 16mm 13mm 14mm 14mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.cover-top-meta {
+  font-size: 6.8pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #B9B2A8;
+  border-top: 0.6pt solid #423F3B;
+  padding-top: 3mm;
+}
+.cover-name {
+  font-family: var(--font-disp);
+  font-size: 27pt;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.cover-sub {
+  font-size: 8.6pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D27958;
+  margin-top: 5mm;
+  font-weight: 700;
+}
+.cover-edition {
+  margin-top: 3mm;
+  font-size: 8.2pt;
+  color: #C8C2B8;
+  line-height: 1.5;
+}
+.cover-bottom {
+  border-top: 0.6pt solid #423F3B;
+  padding-top: 4mm;
+  font-size: 7.3pt;
+  color: #B9B2A8;
+  line-height: 1.65;
+}
+.cover-bottom strong { color: #FFFFFF; font-weight: 600; }
+.cover-right {
+  position: relative;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: 12mm 12mm 10mm 12mm;
+}
+.cover-right-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.6pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 0.45pt solid var(--rule);
+  padding-bottom: 2.5mm;
+}
+.cover-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4mm 2mm;
+  min-height: 0;
+}
+.cover-art img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.cover-right-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 0.45pt solid var(--rule);
+  padding-top: 2.5mm;
+  font-size: 6.6pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* TOC Rows */
+.toc-list { display: flex; flex-direction: column; gap: 1.8mm; }
+.toc-item {
+  display: grid;
+  grid-template-columns: 9mm 1fr 18mm;
+  align-items: baseline;
+  border-bottom: 0.4pt solid var(--rule);
+  padding-bottom: 1.6mm;
+}
+.toc-num { font-family: var(--font-mono); font-size: 7.5pt; color: var(--terra); font-weight: 700; }
+.toc-title { font-size: 8.3pt; font-weight: 700; color: var(--ink); }
+.toc-sub { font-size: 6.8pt; color: var(--muted); display: block; margin-top: 0.3mm; }
+.toc-pg { text-align: right; font-family: var(--font-mono); font-size: 7.3pt; color: var(--muted); }
+
+/* Bullet list */
+ul.clean { list-style: none; padding: 0; }
+ul.clean li {
+  position: relative;
+  padding-left: 3.5mm;
+  margin-bottom: 1.5mm;
+  font-size: 7.7pt;
+  line-height: 1.42;
+  color: #35332F;
+}
+ul.clean li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--terra);
+  font-weight: 700;
+}
+
+/* Pillar cards */
+.pillar {
+  background: var(--paper);
+  border: 0.45pt solid var(--rule);
+  border-top: 1.5pt solid var(--ink);
+  padding: 4mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pillar.accent { border-top-color: var(--terra); }
+.pillar-num { font-family: var(--font-mono); font-size: 7pt; color: var(--terra); font-weight: 700; margin-bottom: 1.5mm; }
+.pillar-title { font-family: var(--font-disp); font-size: 10.5pt; font-weight: 700; margin-bottom: 2mm; color: var(--ink); }
+
+/* Final Page */
+.final-wrap {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 110mm;
+  gap: 10mm;
+  align-items: stretch;
+}
+.final-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6mm 0;
+}
+.final-right {
+  background: #1B1A18;
+  color: #F6F4EF;
+  padding: 12mm 10mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@media screen {
+  html { scroll-behavior: smooth; }
+  body {
+    background: #1A1917;
+    padding: 64px 16px 48px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --font-disp: 'Montserrat', 'Inter', 'Helvetica Neue', sans-serif;
+  }
+  .page {
+    box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+    flex-shrink: 0;
+    transform-origin: top center;
+  }
+  .web-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 48px;
+    background: rgba(24, 23, 21, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #33302B;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+    font-family: 'Inter', sans-serif;
+    color: #F6F4EF;
+  }
+  .web-bar-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .web-bar-brand span { color: #D27958; margin-left: 8px; font-weight: 500; }
+  .web-nav {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    overflow-x: auto;
+  }
+  .web-nav a {
+    color: #B9B2A8;
+    text-decoration: none;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+  .web-nav a:hover { color: #FFFFFF; }
+  .web-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-dl {
+    background: #AD5838;
+    color: #FFF;
+    text-decoration: none;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .btn-dl:hover { background: #C26542; }
+  .btn-pr {
+    background: transparent;
+    color: #DDD7CE;
+    border: 1px solid #4A4640;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-pr:hover { border-color: #FFF; color: #FFF; }
+  @media (max-width: 1160px) {
+    .web-nav { display: none; }
+  }
+}
+@media print {
+  .web-bar { display: none !important; }
+}
+</style>
+</head>
+<body>
+<nav class="web-bar" aria-label="Portfolio Navigation">
+  <div class="web-bar-brand">TRISHANTH NAIK KATROVATH <span>PORTFOLIO 2026–27</span></div>
+  <div class="web-nav">
+    <a href="#cover">Cover</a>
+    <a href="#cv">CV</a>
+    <a href="#project-01-cad">01 CAD Rebuild</a>
+    <a href="#project-02-cafe">02 Café &amp; Anthro</a>
+    <a href="#gaon-ka-ghar">03 Gaon Ka Ghar</a>
+    <a href="#construction">Construction</a>
+    <a href="#cad-standards">CAD Standards</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="web-actions">
+    <a class="btn-dl" href="Trishanth_Naik_Architectural_Portfolio_2026-27.pdf" download>Download PDF</a>
+    <button class="btn-pr" onclick="window.print()">Print</button>
+  </div>
+</nav>
+
+
+<section class="page id="cover" page-cover">
+  <div class="cover-wrap">
+    <div class="cover-left">
+      <div class="cover-top-meta">SELECTED WORKS · 2024 — 2026</div>
+      <div>
+        <div class="cover-name">TRISHANTH<br/>NAIK<br/>KATROVATH</div>
+        <div class="cover-sub">ARCHITECTURAL PORTFOLIO 2026–27</div>
+        <div class="rule-terra" style="width:18mm; margin: 4mm 0;"></div>
+        <div class="cover-edition">
+          2D AutoCAD Working Drawings, Climate-Responsive Rural Architecture,
+          Measured Documentation &amp; Physical Model Fabrication.
+        </div>
+      </div>
+      <div class="cover-bottom">
+        <strong>B.Arch Student (2nd Year)</strong><br/>
+        Department of Architecture &amp; Planning<br/>
+        Indian Institute of Technology Roorkee<br/><br/>
+        <span style="color:#D27958;">Internship Application · CAD &amp; Architectural Design</span><br/>
+        k.trishanthnaik@gmail.com · +91 7013449690
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="cover-right-top">
+        <span>AXONOMETRIC ASSEMBLY · 1:50 CAD MODEL</span>
+        <span>DXF R2010 / AC1024 · MODEL SPACE 1:1 MM</span>
+      </div>
+      <div class="cover-art">
+        <img src="svg/gaon_exploded_house.svg" alt="Exploded Axonometric CAD Drawing"/>
+      </div>
+      <div class="cover-right-bot">
+        <span>GAON KA GHAR — CONTEMPORARY RURAL RESIDENCE, ROORKEE</span>
+        <span>01 / 24</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">00 / ABOUT ME & INDEX</div>
+  </header>
+  <main class="content">
+    
+<div class="grid-12">
+  <div class="col-5" style="justify-content: space-between; padding-right: 3mm;">
+    <div>
+      <div class="kicker">00 · PROFILE &amp; ORIENTATION</div>
+      <div class="h1">About Me</div>
+      <div class="rule-terra"></div>
+      <p class="lead" style="margin-bottom: 3.5mm;">
+        I am a second-year Bachelor of Architecture (B.Arch) student at the
+        <strong>Indian Institute of Technology (IIT) Roorkee</strong>, building a disciplined
+        foundation in architectural drafting, spatial planning, climate-responsive design,
+        and technical documentation.
+      </p>
+      <p class="small" style="font-size: 8pt; color: #3D3B37; margin-bottom: 3.5mm;">
+        My studio work centres on translating site, climate, and human programme into
+        buildable architectural drawings—communicated through 1:1 millimetre-accurate
+        AutoCAD plans, sections, elevations, schedules, and laser-cut physical models.
+        I am seeking an architectural internship where I can contribute clean, well-structured
+        CAD documentation while learning professional studio practice from the ground up.
+      </p>
+    </div>
+
+    <div>
+      <div class="rule-h"></div>
+      <div class="stat-grid" style="margin-bottom: 4mm;">
+        <div class="stat-box">
+          <div class="stat-val">2nd Yr</div>
+          <div class="stat-lbl">B.Arch · IIT Roorkee</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">13+</div>
+          <div class="stat-lbl">Original CAD Plates</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">1:50</div>
+          <div class="stat-lbl">Working Drawing Scale</div>
+        </div>
+      </div>
+
+      <div class="h3">Primary Focus Areas</div>
+      <div class="tag-row">
+        <span class="tag primary">AutoCAD 2D Drafting</span>
+        <span class="tag primary">Working Drawings</span>
+        <span class="tag">Climate-Responsive Design</span>
+        <span class="tag">Measured Documentation</span>
+        <span class="tag">Laser-Cut Fabrication</span>
+        <span class="tag">3D Massing</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-7" style="border-left: 0.5pt solid var(--rule); padding-left: 6mm; justify-content: space-between;">
+    <div>
+      <div class="kicker">PORTFOLIO INDEX</div>
+      <div class="h2" style="margin-bottom: 4mm;">Selected Academic &amp; Technical Works</div>
+
+      <div class="toc-list">
+        <div class="toc-item">
+          <div class="toc-num">01</div>
+          <div><span class="toc-title">Curriculum Vitae &amp; Design Philosophy</span><span class="toc-sub">Education, verified software proficiency, core competencies &amp; CAD methodology</span></div>
+          <div class="toc-pg">03 — 04</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">02</div>
+          <div><span class="toc-title">Courtyard-Fronted Residence Rebuild (AutoCAD Set)</span><span class="toc-sub">Complete 1:50 working drawing package — Plans, Sections A-A/B-B &amp; Elevations (DXF)</span></div>
+          <div class="toc-pg">05 — 07</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">03</div>
+          <div><span class="toc-title">Café Interior Documentation &amp; ARC-201 Anthropometry</span><span class="toc-sub">Shiru Café &amp; CCD measured plans, furniture schedules, physical model &amp; human ergonomics</span></div>
+          <div class="toc-pg">08 — 10</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">04</div>
+          <div><span class="toc-title">Gaon Ka Ghar — Contemporary Rural Residence, Roorkee</span><span class="toc-sub">Flagship CAD + Climatology + 1:50 / 1:100 Laser-Cut Model (1,246 m² farmstead)</span></div>
+          <div class="toc-pg">11 — 14</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">05</div>
+          <div><span class="toc-title">Building Construction, Structural Systems &amp; Materials</span><span class="toc-sub">Exploded Sal king-post truss assembly (CAD), load-bearing brick &amp; Dougong timber joinery</span></div>
+          <div class="toc-pg">15 — 16</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">06</div>
+          <div><span class="toc-title">Architectural Representation &amp; Vernacular Narratives</span><span class="toc-sub">Measured hand-drafting of Fauji's rural homestead, ink perspectives &amp; visual studies</span></div>
+          <div class="toc-pg">17 — 18</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">07</div>
+          <div><span class="toc-title">Digital Skills, CAD Layer Standards &amp; 3D Visualisation</span><span class="toc-sub">DXF R2010 layer architecture, 288-part laser-cut QC audit &amp; 3D orthographic renders</span></div>
+          <div class="toc-pg">19 — 20</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">08</div>
+          <div><span class="toc-title">Studio Craft, Photography &amp; Architectural Research</span><span class="toc-sub">Physical model process, photography placeholders &amp; Oriental courtyard typology study</span></div>
+          <div class="toc-pg">21 — 23</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: var(--warm-card); padding: 3mm 4mm; border-left: 2pt solid var(--terra);">
+      <div style="font-size: 7pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.8mm;">
+        Note for CAD &amp; Technical Architecture Studios
+      </div>
+      <div class="small" style="color: #3E3C38;">
+        All orthographic plans, sections, elevations, and exploded axonometrics in Projects 02, 04, and 05 are rendered directly as true vector geometry from original AutoCAD <span class="mono">.dxf</span> drawings drafted in 1:1 millimetre model space.
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">CURATED ACADEMIC PORTFOLIO · 2024–2026</div>
+    <div class="ftr-r"><span class="pg-cur">02</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page id="cv" ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">01 / CURRICULUM VITAE</div>
+  </header>
+  <main class="content">
+    
+<div class="grid-12">
+  <div class="col-4" style="background: var(--paper); border: 0.5pt solid var(--rule); padding: 5mm; justify-content: space-between;">
+    <div>
+      <div class="kicker">CURRICULUM VITAE</div>
+      <div class="h2" style="font-size: 16pt; margin-bottom: 1mm;">Trishanth Naik<br/>Katrovath</div>
+      <div class="small" style="color: var(--terra); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">B.Arch Student · CAD &amp; Design</div>
+      <div class="rule-h"></div>
+
+      <div class="h3">Contact</div>
+      <table class="spec-table" style="margin-bottom: 3.5mm;">
+        <tr><td style="color:var(--muted); width:18mm;">Phone</td><td>+91 7013449690</td></tr>
+        <tr><td style="color:var(--muted);">Email</td><td>k.trishanthnaik@gmail.com</td></tr>
+        <tr><td style="color:var(--muted);">Base</td><td>Hyderabad, Telangana</td></tr>
+        <tr><td style="color:var(--muted);">Campus</td><td>IIT Roorkee, Uttarakhand</td></tr>
+      </table>
+
+      <div class="h3">Languages</div>
+      <div class="tag-row" style="margin-bottom: 4mm;">
+        <span class="tag">English</span>
+        <span class="tag">Hindi</span>
+        <span class="tag">Telugu</span>
+      </div>
+
+      <div class="h3">Personal Interests</div>
+      <ul class="clean">
+        <li>Architectural Design &amp; Exploration</li>
+        <li>Mountain Photography, Nature &amp; Landscape</li>
+        <li>Trekking, Adventure &amp; Cultural Travel</li>
+        <li>Music &amp; Creative Arts</li>
+      </ul>
+    </div>
+
+    <div style="border-top: 0.45pt solid var(--rule); padding-top: 2.5mm; font-size: 6.8pt; color: var(--muted);">
+      Availability: Architectural Internship (2026–27) · Open to CAD-focused studios &amp; design practices across India.
+    </div>
+  </div>
+
+  <div class="col-4" style="padding: 1mm 1mm; justify-content: space-between;">
+    <div>
+      <div class="h3" style="color: var(--terra);">Education</div>
+      <div style="margin-bottom: 3.5mm; padding-bottom: 2.5mm; border-bottom: 0.4pt solid var(--rule);">
+        <div style="font-weight:700; font-size:8.6pt;">Bachelor of Architecture (B.Arch)</div>
+        <div class="small" style="color:var(--ink);">Indian Institute of Technology (IIT) Roorkee</div>
+        <div class="small">Currently pursuing · 2nd Year</div>
+      </div>
+      <div style="margin-bottom: 3.5mm; padding-bottom: 2.5mm; border-bottom: 0.4pt solid var(--rule);">
+        <div style="font-weight:700; font-size:8.2pt;">Class XII (Senior Secondary)</div>
+        <div class="small" style="color:var(--ink);">Career Point Junior College, Hyderabad</div>
+        <div class="small">TSBIE · 2024 · <strong>98%</strong></div>
+      </div>
+      <div style="margin-bottom: 4.5mm;">
+        <div style="font-weight:700; font-size:8.2pt;">Class X (Secondary)</div>
+        <div class="small" style="color:var(--ink);">AECS-2, Hyderabad</div>
+        <div class="small">CBSE · 2022 · <strong>92%</strong></div>
+      </div>
+
+      <div class="h3" style="color: var(--terra);">Academic Projects</div>
+      <ul class="clean">
+        <li><strong>Rural Courtyard House Design (Gaon Ka Ghar)</strong> — Roorkee, Uttarakhand. G+1 rural farmstead with full 1:50/1:100 CAD set &amp; laser-cut models.</li>
+        <li><strong>Architectural Plans, Sections &amp; Elevations</strong> — Complete 1:50 AutoCAD working drawing set for a G+1 residential rebuild.</li>
+        <li><strong>Spatial Composition &amp; Form Development</strong> — Café interior documentation, anthropometric studies (ARC-201), and scale models.</li>
+        <li><strong>Site Planning, Climate Analysis &amp; Sustainable Design</strong> — Passive ventilation, solar geometry, rainwater recharge &amp; vernacular documentation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-4" style="padding: 1mm 0 1mm 2mm; border-left: 0.45pt solid var(--rule); justify-content: space-between;">
+    <div>
+      <div class="h3" style="color: var(--terra);">Software Proficiency</div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">AutoCAD (2D Drafting &amp; DXF)</span><span class="skill-lvl" style="color:var(--terra); font-weight:700;">Primary</span></div>
+        <div class="skill-track"><div class="skill-fill terra" style="width:92%;"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Adobe Photoshop</span><span class="skill-lvl">Proficient</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:78%;"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Adobe Illustrator</span><span class="skill-lvl">Proficient</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:76%;"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Autodesk Revit</span><span class="skill-lvl">Basic</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:45%;"></div></div>
+      </div>
+      <div class="skill-row" style="margin-bottom: 4.5mm;">
+        <div class="skill-top"><span class="skill-name">SketchUp</span><span class="skill-lvl">Basic</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:48%;"></div></div>
+      </div>
+
+      <div class="h3" style="color: var(--terra);">Technical &amp; Core Competencies</div>
+      <div class="tag-row" style="margin-bottom: 4.5mm;">
+        <span class="tag primary">Architectural Drafting</span>
+        <span class="tag primary">2D Technical Drawings</span>
+        <span class="tag">3D Modelling</span>
+        <span class="tag">Presentation &amp; Visualisation</span>
+        <span class="tag">Space Planning</span>
+        <span class="tag">Technical Documentation</span>
+        <span class="tag">Design Thinking</span>
+        <span class="tag">Team Collaboration</span>
+      </div>
+
+      <div class="h3" style="color: var(--terra);">Extracurricular &amp; Studio Roles</div>
+      <ul class="clean">
+        <li>Active involvement in student clubs and design-related activities at IIT Roorkee.</li>
+        <li>Participation in creative design and visual communication tasks.</li>
+        <li>Involvement in college events, recruitment, and team activities.</li>
+        <li>Participation in adventure and outdoor trekking activities.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">VERIFIED ACADEMIC & TECHNICAL CREDENTIALS</div>
+    <div class="ftr-r"><span class="pg-cur">03</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">01 / DESIGN PHILOSOPHY</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; justify-content:space-between;">
+  <div style="display:grid; grid-template-columns: 5fr 7fr; gap: 8mm; align-items: end; margin-bottom: 4mm;">
+    <div>
+      <div class="kicker">01 · ARCHITECTURAL THINKING</div>
+      <div class="h1">Design Philosophy<br/>&amp; CAD Discipline</div>
+    </div>
+    <div style="border-left: 1.5pt solid var(--terra); padding-left: 5mm;">
+      <p class="lead" style="font-size: 9.4pt;">
+        “Architecture begins with listening—to the climate, the daily rhythm of its inhabitants,
+        and the honesty of local materials—and becomes real through the precision of the technical drawing.”
+      </p>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; flex: 1; min-height: 0; margin-bottom: 4.5mm;">
+    <div class="pillar accent">
+      <div>
+        <div class="pillar-num">01 / CLIMATE</div>
+        <div class="pillar-title">Passive First,<br/>Envelope Driven</div>
+        <p class="small">
+          Every project starts with solar geometry and prevailing winds. In North India's composite
+          climate, deep verandahs, shaded south overhangs, ventilated roofs, and west thermal buffers
+          solve comfort before mechanical systems are ever considered.
+        </p>
+      </div>
+      <div class="mono" style="color:var(--light); padding-top:2mm; border-top:0.35pt solid var(--rule);">SUN · WIND · THERMAL MASS</div>
+    </div>
+
+    <div class="pillar">
+      <div>
+        <div class="pillar-num">02 / PEOPLE</div>
+        <div class="pillar-title">Anthropometric<br/>&amp; Cultural Clarity</div>
+        <p class="small">
+          From ARC-201 ergonomic reach studies to the threshold sequence of a rural otla and baithak,
+          spatial proportions are rooted in human scale, accessibility (step-free ground floors for
+          elders), and the lived choreography of everyday routines.
+        </p>
+      </div>
+      <div class="mono" style="color:var(--light); padding-top:2mm; border-top:0.35pt solid var(--rule);">SCALE · SEQUENCE · PRIVACY</div>
+    </div>
+
+    <div class="pillar">
+      <div>
+        <div class="pillar-num">03 / CRAFT</div>
+        <div class="pillar-title">Vernacular Logic,<br/>Buildable Form</div>
+        <p class="small">
+          Drawing from measured documentation of rural Uttarakhand dwellings and traditional timber
+          joinery, I favour honest, buildable assemblies—230 mm load-bearing brick, brick jaali
+          screens, and sal king-post trusses executable by local artisans.
+        </p>
+      </div>
+      <div class="mono" style="color:var(--light); padding-top:2mm; border-top:0.35pt solid var(--rule);">BRICK · TIMBER · TECTONICS</div>
+    </div>
+
+    <div class="pillar accent">
+      <div>
+        <div class="pillar-num">04 / PRECISION</div>
+        <div class="pillar-title">Drawing as<br/>Construction Truth</div>
+        <p class="small">
+          A clean AutoCAD sheet is an ethical commitment to the builder. I maintain strict 1:1 mm
+          model space, disciplined layer naming, legible line-weight hierarchy, closed polylines
+          for fabrication, and cross-checked dimension strings across plans and sections.
+        </p>
+      </div>
+      <div class="mono" style="color:var(--light); padding-top:2mm; border-top:0.35pt solid var(--rule);">1:1 MM · LAYERS · QC AUDIT</div>
+    </div>
+  </div>
+
+  <div style="background: var(--paper); border: 0.5pt solid var(--rule); padding: 3.5mm 5mm; display: grid; grid-template-columns: 36mm repeat(5, 1fr); gap: 3mm; align-items: center;">
+    <div style="font-size: 6.8pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra);">STUDIO WORKFLOW</div>
+    <div class="small"><strong style="color:var(--ink);">1. Site &amp; Climate</strong><br/>Survey, sun-path &amp; wind roses</div>
+    <div class="small"><strong style="color:var(--ink);">2. Zoning &amp; Mass</strong><br/>Bubble diagrams &amp; proportion</div>
+    <div class="small"><strong style="color:var(--ink);">3. AutoCAD 1:50</strong><br/>Plans, sections, schedules</div>
+    <div class="small"><strong style="color:var(--ink);">4. 3D Verification</strong><br/>Axonometrics &amp; daylight checks</div>
+    <div class="small"><strong style="color:var(--ink);">5. Physical Model</strong><br/>Laser-cut DXF fabrication</div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">CLIMATE · HUMAN SCALE · VERNACULAR CRAFT · CAD PRECISION</div>
+    <div class="ftr-r"><span class="pg-cur">04</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page id="project-01-cad" ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">02 / AUTOCAD WORKING DRAWINGS · PLANS</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.5mm;">
+  <div style="display:grid; grid-template-columns: 5fr 7fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">02 · AUTOCAD WORKING DRAWING SET (PROJECT 01)</div>
+      <div class="h2" style="font-size:15pt;">Courtyard-Fronted G+1 Residence Rebuild</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Complete 1:50 AutoCAD orthographic documentation (<span class="mono">REBUILD_plans_sections_elevations.dxf</span>)
+      for a <strong>13.00 m × 9.60 m</strong> G+1 residential rebuild integrating retained load-bearing rooms
+      with a reorganised stair hall, kitchen–dining core, and stepped first-floor open terraces.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="svg/rebuild_gf_plan.svg" alt="AutoCAD Ground Floor Plan 1:50"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>GROUND FLOOR PLAN</strong> · 300 mm ext / 230 mm int walls · Main entrance from courtyard</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="svg/rebuild_ff_plan.svg" alt="AutoCAD First Floor Plan 1:50"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>FIRST FLOOR PLAN</strong> · Room 3, Stair Lobby, Washroom &amp; Stepped Open Terraces</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; flex-shrink:0; background: var(--paper); border: 0.45pt solid var(--rule); padding: 2.2mm 3.5mm;">
+    <div class="small"><strong style="color:var(--ink);">Footprint</strong><br/>13,000 × 9,600 mm</div>
+    <div class="small"><strong style="color:var(--ink);">GF Programme</strong><br/>Kitchen 15.1 m² · Lobby 16.6 m²</div>
+    <div class="small"><strong style="color:var(--ink);">Retained Rooms</strong><br/>Room 1 (21.9 m²) · Room 2 (24.8 m²)</div>
+    <div class="small"><strong style="color:var(--ink);">FF Programme</strong><br/>Room 3 (16.6 m²) · Lobby (15.9 m²)</div>
+    <div class="small"><strong style="color:var(--ink);">Open Terraces</strong><br/>21.9 m² + 24.8 m² + Kitchen Roof</div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">SOURCE: REBUILD_plans_sections_elevations.dxf · 1:1 MM MODEL SPACE</div>
+    <div class="ftr-r"><span class="pg-cur">05</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">02 / AUTOCAD WORKING DRAWINGS · SECTIONS</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.5mm;">
+  <div style="display:grid; grid-template-columns: 5fr 7fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">02 · AUTOCAD WORKING DRAWING SET (PROJECT 01)</div>
+      <div class="h2" style="font-size:15pt;">Cross-Sections &amp; Vertical Datum Control</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Orthographic sections drafted with solid wall/slab poche (<span class="mono">POCHE / CUT</span> layers),
+      explicit vertical datum markers from plinth (<span class="mono">GL -0.45</span>) to roof parapet
+      (<span class="mono">+6.90</span>), and 20-riser staircase geometry connecting ground and terrace levels.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas">
+        <img src="svg/rebuild_sec_aa.svg" alt="Section A-A AutoCAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SECTION A-A</strong> · Cut through dog-leg stair hall, looking west</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas">
+        <img src="svg/rebuild_sec_bb.svg" alt="Section B-B AutoCAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SECTION B-B</strong> · Cut through kitchen, lobby &amp; stair, looking south</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 2fr 5fr; gap: 4.5mm; flex-shrink:0;">
+    <div style="background: var(--warm-card); padding: 2.5mm 3.5mm; border-left: 2pt solid var(--terra);">
+      <div class="h3" style="margin-bottom: 1mm;">Vertical Datum Schedule</div>
+      <div class="mono" style="color:var(--ink); line-height:1.55;">
+        GL -0.45 &nbsp;|&nbsp; GF FFL ±0.00 &nbsp;|&nbsp; SLAB +3.00<br/>
+        FF FFL +3.15 &nbsp;|&nbsp; ROOF +6.30 &nbsp;|&nbsp; PARAPET +6.90
+      </div>
+    </div>
+    <div style="background: var(--paper); border: 0.45pt solid var(--rule); padding: 2.5mm 3.5mm; display:grid; grid-template-columns: repeat(3, 1fr); gap:3mm;">
+      <div class="small"><strong style="color:var(--ink);">Clear Floor Heights</strong><br/>3,000 mm clear GF &amp; FF; 150 mm RCC structural slabs throughout.</div>
+      <div class="small"><strong style="color:var(--ink);">Plinth &amp; Steps</strong><br/>450 mm raised plinth above ground level; 3 entry risers @ 150 mm.</div>
+      <div class="small"><strong style="color:var(--ink);">Terrace Parapets</strong><br/>1,000 mm safety parapet over kitchen terrace; 600 mm main roof parapet.</div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">SOURCE: REBUILD_plans_sections_elevations.dxf · SCALE 1:50</div>
+    <div class="ftr-r"><span class="pg-cur">06</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">02 / AUTOCAD WORKING DRAWINGS · ELEVATIONS</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.5mm;">
+  <div style="display:grid; grid-template-columns: 5fr 7fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">02 · AUTOCAD WORKING DRAWING SET (PROJECT 01)</div>
+      <div class="h2" style="font-size:15pt;">Orthographic Elevations &amp; CAD Layering</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Three exterior elevations illustrating facade proportion, courtyard entry articulation,
+      stepped terrace massing, and consistent horizontal datum alignment across all drawing sheets.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 4mm; flex: 1.05; min-height: 0;">
+    <div class="plate">
+      <div class="plate-canvas">
+        <img src="svg/rebuild_elev_north.svg" alt="North Elevation AutoCAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>NORTH ELEVATION</strong> · Courtyard front facade</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas">
+        <img src="svg/rebuild_elev_south.svg" alt="South Elevation AutoCAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SOUTH ELEVATION</strong> · Rear facade &amp; stepped terrace profile</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 6.5fr 5.5fr; gap: 4mm; flex: 0.95; min-height: 0;">
+    <div class="plate">
+      <div class="plate-canvas">
+        <img src="svg/rebuild_elev_west.svg" alt="West Elevation AutoCAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>WEST ELEVATION</strong> · Existing lane / boundary side</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+
+    <div style="background: var(--paper); border: 0.5pt solid var(--rule); padding: 3.5mm 4mm; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="h3" style="color:var(--terra);">AutoCAD Layer Discipline (DXF Audit)</div>
+        <table class="spec-table">
+          <thead><tr><th>Layer Name</th><th>Function</th><th style="text-align:right;">Entities</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">CUT / POCHE</td><td>Sectioned masonry walls &amp; RCC slabs</td><td class="num">37</td></tr>
+            <tr><td class="mono">VISIBLE</td><td>Elevation outlines, sills, lintels, steps</td><td class="num">260</td></tr>
+            <tr><td class="mono">DOOR / GLASS</td><td>Door swings, frames &amp; window glazing</td><td class="num">33</td></tr>
+            <tr><td class="mono">SECTION / HIDDEN</td><td>Cut markers &amp; overhead dashed lines</td><td class="num">24</td></tr>
+            <tr><td class="mono">DIM / TEXT / TITLE</td><td>Metric strings, room tags &amp; sheet titles</td><td class="num">598</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="small" style="border-top:0.35pt solid var(--rule); padding-top:1.5mm;">
+        Drafted in AutoCAD 1:1 mm model space · Zero unlayered geometry · True-scale 1:50 plot ready.
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">SOURCE: REBUILD_plans_sections_elevations.dxf · 953 VECTOR ENTITIES</div>
+    <div class="ftr-r"><span class="pg-cur">07</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page id="project-02-cafe" ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">03 / CAFÉ DESIGN & INTERIOR DOCUMENTATION</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.5mm;">
+  <div style="display:grid; grid-template-columns: 5fr 7fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">03 · MEASURED INTERIOR &amp; SPATIAL STUDY (PROJECT 02)</div>
+      <div class="h2" style="font-size:15pt;">Café Spatial Documentation — Shiru Café &amp; CCD</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Measured architectural documentation of two campus/commercial café typologies at IIT Roorkee:
+      seating circulation, service counter ergonomics, interior elevations, and millimetre-accurate
+      furniture schedules drafted through on-site physical measurement.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 3.4fr 4.6fr 4fr; gap: 4mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_01.jpeg" alt="Cafe Coffee Day Measured Plan and Elevations"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>CAFÉ COFFEE DAY</strong> · Plan &amp; Interior Elevations</span>
+        <span class="scale-tag">INK DRAFT</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/shiru_plan.jpg" alt="Shiru Cafe IIT Roorkee Plan and Elevations"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SHIRU CAFÉ, IIT ROORKEE</strong> · Plan, Elevation &amp; Counter Study</span>
+        <span class="scale-tag">MEASURED</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/shiru_furniture.jpg" alt="Shiru Cafe Furniture Schedule in mm"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>FURNITURE SCHEDULE</strong> · Tables, Seating &amp; Counters (mm)</span>
+        <span class="scale-tag">ALL DIMS MM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">MEASURED PLANS, ELEVATIONS & ERGONOMIC FURNITURE SCHEDULES</div>
+    <div class="ftr-r"><span class="pg-cur">08</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">03 / CAFÉ DESIGN · MODEL & VISUALISATION</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.5mm;">
+  <div style="display:grid; grid-template-columns: 5fr 7fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">03 · SPATIAL COMPOSITION &amp; SCALE MODEL (PROJECT 02)</div>
+      <div class="h2" style="font-size:15pt;">Interior Section, Axonometric &amp; Physical Model</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Translating measured café plans into three-dimensional spatial sequences—exploring daylight
+      penetration, booth enclosure, warm timber materiality, and visual sightlines through
+      cutaway drawings and a handcrafted interior scale model.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 5fr 7fr; gap: 4.5mm; flex:1; min-height:0;">
+    <div style="display:grid; grid-template-rows: 1fr 1fr; gap: 3.5mm; min-height:0;">
+      <div class="plate">
+        <div class="plate-canvas tight">
+          <img src="assets/shiru_section.jpg" alt="Shiru Cafe Longitudinal Section"/>
+        </div>
+        <div class="plate-bar">
+          <span><strong>INTERIOR SECTION</strong> · Shiru Café spatial threshold</span>
+          <span class="scale-tag">RENDERED</span>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="plate-canvas tight">
+          <img src="assets/shiru_axon.jpg" alt="Shiru Cafe Interior Axonometric"/>
+        </div>
+        <div class="plate-bar">
+          <span><strong>CUTAWAY PERSPECTIVE</strong> · Seating &amp; counter layout</span>
+          <span class="scale-tag">3D STUDY</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3.5mm; min-height:0;">
+      <div class="plate">
+        <div class="plate-canvas photo">
+          <img class="cover" src="assets/studio_02.jpeg" alt="Physical Cafe Model View 1"/>
+        </div>
+        <div class="plate-bar"><span><strong>MODEL VIEW 01</strong> · Entry &amp; Display</span></div>
+      </div>
+      <div class="plate">
+        <div class="plate-canvas photo">
+          <img class="cover" src="assets/studio_03.jpeg" alt="Physical Cafe Model View 2"/>
+        </div>
+        <div class="plate-bar"><span><strong>MODEL VIEW 02</strong> · Window Counter</span></div>
+      </div>
+      <div class="plate">
+        <div class="plate-canvas photo">
+          <img class="cover" src="assets/studio_04.jpeg" alt="Physical Cafe Model View 3"/>
+        </div>
+        <div class="plate-bar"><span><strong>MODEL VIEW 03</strong> · Timber Booths</span></div>
+      </div>
+      <div class="plate">
+        <div class="plate-canvas photo">
+          <img class="cover" src="assets/studio_05.jpeg" alt="Physical Cafe Model View 4"/>
+        </div>
+        <div class="plate-bar"><span><strong>MODEL VIEW 04</strong> · Alcove Seating</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">PHYSICAL INTERIOR SCALE MODEL & HAND-RENDERED SECTIONS</div>
+    <div class="ftr-r"><span class="pg-cur">09</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">03 / ARC-201 ANTHROPOMETRY</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.5mm;">
+  <div style="display:grid; grid-template-columns: 5fr 7fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">03 · ARCHITECTURAL DESIGN STUDIO · ARC-201</div>
+      <div class="h2" style="font-size:15pt;">Anthropometry — Human Measure &amp; Ergonomics</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Studio measurement exercise (IIT Roorkee · Team: K. Trishanth, Shubham Rawat, Md Sadique)
+      recording live human postures—standing stature, overhead reach, seated desk clearance, and
+      arm-span envelopes—to establish dimensional standards for interior and residential drafting.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap: 3.5mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_06.jpeg" alt="ARC-201 Anthropometry Cover"/>
+      </div>
+      <div class="plate-bar"><span><strong>ARC-201</strong> · Folio</span></div>
+    </div>
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_07.jpeg" alt="Standing Stature 1710mm"/>
+      </div>
+      <div class="plate-bar"><span><strong>STATURE</strong> · 1710 mm</span></div>
+    </div>
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_08.jpeg" alt="Overhead Reach 1750mm"/>
+      </div>
+      <div class="plate-bar"><span><strong>REACH</strong> · 1750 mm</span></div>
+    </div>
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_09.jpeg" alt="Seated Desk Ergonomics 685mm"/>
+      </div>
+      <div class="plate-bar"><span><strong>DESK</strong> · 685 mm</span></div>
+    </div>
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_10.jpeg" alt="Vitruvian Span Study"/>
+      </div>
+      <div class="plate-bar"><span><strong>SPAN</strong> · Proportion</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; flex-shrink:0; background: var(--paper); border: 0.45pt solid var(--rule); padding: 2.2mm 3.5mm;">
+    <div class="small"><strong style="color:var(--ink);">Standing Height</strong><br/>1,710 mm baseline; informs 2,100 mm door lintels.</div>
+    <div class="small"><strong style="color:var(--ink);">Seated Work Plane</strong><br/>685 mm desk underside; 1,230 mm seated eye reach.</div>
+    <div class="small"><strong style="color:var(--ink);">Vertical Reach</strong><br/>1,400 mm seated / 1,750 mm standing storage zones.</div>
+    <div class="small"><strong style="color:var(--ink);">Direct CAD Link</strong><br/>Applied directly to Shiru Café &amp; Gaon Ka Ghar furniture.</div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">HUMAN SCALE & ERGONOMIC STANDARDS · IIT ROORKEE</div>
+    <div class="ftr-r"><span class="pg-cur">10</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page id="gaon-ka-ghar" ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">04 / GAON KA GHAR · SITE PLAN & CLIMATOLOGY</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">04 · RURAL RESIDENTIAL ARCHITECTURE · FLAGSHIP CAD PROJECT</div>
+      <div class="h2" style="font-size:15pt;">Gaon Ka Ghar — Site Plan &amp; Climatology</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      <strong>Roorkee, Uttarakhand (29.87° N, 77.89° E)</strong> · A G+1 contemporary rural homestead on a
+      <strong>1,246 m²</strong> agricultural plot integrating a family house, kitchen garden, tubewell-fed
+      mini pool (kund), gaushala for 4 cattle, biogas plant, and a 4.0 m fire-tender/tractor brick kharanja drive.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 8.2fr 3.8fr; gap: 4.5mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="svg/gaon_site_plan.svg" alt="Gaon Ka Ghar AutoCAD Site Plan 1:100"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>AUTOCAD SITE PLAN</strong> · Zoning, setbacks, 4.0 m drive, rainwater recharge &amp; biogas loops</span>
+        <span class="scale-tag">SCALE 1:100 · DXF</span>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; justify-content:space-between; gap:3mm; min-height:0;">
+      <div style="background: var(--paper); border: 0.5pt solid var(--rule); padding: 3mm 3.5mm;">
+        <div class="h3" style="color:var(--terra); margin-bottom:1.5mm;">IMD Roorkee Composite Climate</div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 2mm; margin-bottom: 2mm;">
+          <div class="stat-box"><div class="stat-val" style="font-size:10pt;">38.0 °C</div><div class="stat-lbl">May Mean Max</div></div>
+          <div class="stat-box"><div class="stat-val" style="font-size:10pt;">6.4 °C</div><div class="stat-lbl">Jan Mean Min</div></div>
+          <div class="stat-box"><div class="stat-val" style="font-size:10pt;">980 mm</div><div class="stat-lbl">Annual Rain</div></div>
+          <div class="stat-box"><div class="stat-val" style="font-size:10pt;">83.6°/36.7°</div><div class="stat-lbl">Noon Sun Jun/Dec</div></div>
+        </div>
+        <div class="small" style="font-size:6.8pt;">
+          House placed in North block: solid N wall blocks cold N-NW wind; south front opens to 36.7° winter sun; cattle &amp; biogas sit downwind SE.
+        </div>
+      </div>
+
+      <div style="background: var(--paper); border: 0.5pt solid var(--rule); padding: 3mm 3.5mm; flex:1;">
+        <div class="h3" style="color:var(--terra); margin-bottom:1.2mm;">Area Statement</div>
+        <table class="spec-table" style="font-size:6.8pt;">
+          <tr><td>Site Area (from sketch)</td><td class="num">1,246.0 m²</td></tr>
+          <tr><td>House GF Enclosed</td><td class="num">136.6 m²</td></tr>
+          <tr><td>House FF Enclosed</td><td class="num">82.2 m²</td></tr>
+          <tr class="hl"><td>Total Built-up (Enclosed)</td><td class="num">218.8 m²</td></tr>
+          <tr><td>Verandah + Otla</td><td class="num">49.3 m²</td></tr>
+          <tr><td>Balcony / Open Chhat</td><td class="num">24.3 / 69.7 m²</td></tr>
+          <tr><td>Garage + Gaushala</td><td class="num">94.0 m²</td></tr>
+          <tr><td>Ground Coverage / FAR</td><td class="num">22.3% / 0.18</td></tr>
+          <tr><td>Open / Green / Permeable</td><td class="num">61.0%</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">SOURCE: SITE_PLAN_1_100.dxf & ROORKEE JURY SHEET 01–02</div>
+    <div class="ftr-r"><span class="pg-cur">11</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">04 / GAON KA GHAR · WORKING FLOOR PLANS</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">04 · RURAL RESIDENTIAL ARCHITECTURE · AUTOCAD WORKING PLANS</div>
+      <div class="h2" style="font-size:15pt;">Gaon Ka Ghar — Ground &amp; First Floor Plans</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      <em>“Wahi rehan-sehan, naya roop”</em> — Traditional village life reorganised on a crisp
+      <strong>14.33 × 12.23 m</strong> structural grid (A–D / V–3): elders' step-free suite on GF,
+      separate guest baithak via east otla, smokeless chulha rasoi, and a 68.4 m² open chhat replacing the aangan.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="svg/gaon_gf_plan.svg" alt="Gaon Ka Ghar Ground Floor Plan 1:50 AutoCAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>GROUND FLOOR PLAN</strong> · FFL ±0.00 (+0.60 NGL) · 136.6 m² enclosed + 38.1 m² otla</span>
+        <span class="scale-tag">SCALE 1:50 · DXF</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="svg/gaon_ff_plan.svg" alt="Gaon Ka Ghar First Floor Plan 1:50 AutoCAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>FIRST FLOOR PLAN</strong> · FFL +3.30 · 82.2 m² enclosed + 68.4 m² open chhat</span>
+        <span class="scale-tag">SCALE 1:50 · DXF</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; flex-shrink:0; background: var(--paper); border: 0.45pt solid var(--rule); padding: 2mm 3.5mm;">
+    <div class="small"><strong style="color:var(--ink);">Structural System</strong><br/>230 mm brick load-bearing; 115 mm partitions; 230/200 sq. RCC verandah columns.</div>
+    <div class="small"><strong style="color:var(--ink);">Door Schedule (Lintel +2100)</strong><br/>MD 1200×2100 sal wood; Elders' D2 1000 mm step-free; 15 total door openings.</div>
+    <div class="small"><strong style="color:var(--ink);">Window &amp; Jaali Schedule</strong><br/>W1/W2 1200×1200 + chajja; W3 small west buffer; J1/J2 1000×2100 stair brick jaali.</div>
+    <div class="small"><strong style="color:var(--ink);">Water &amp; Services</strong><br/>Rainwater → 6 downpipes → 3 recharge pits; greywater → grease trap → kitchen garden.</div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">SOURCE: GROUND_FLOOR_1_50.dxf & FIRST_FLOOR_1_50.dxf</div>
+    <div class="ftr-r"><span class="pg-cur">12</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">04 / GAON KA GHAR · SECTIONS & ROOF PLAN</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">04 · RURAL RESIDENTIAL ARCHITECTURE · SECTIONS, ELEVATIONS &amp; ROOF</div>
+      <div class="h2" style="font-size:15pt;">Passive Ventilation, Solar Control &amp; Roof Drainage</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Deep <strong>2.70 m</strong> south otla verandah and covered balcony block high <strong>83.6°</strong>
+      June sun while admitting <strong>36.7°</strong> winter sun. The 6 m dog-leg stair shaft drives stack
+      exhaust through north stair jaali and ventilated Mangalore-tile gable jaali.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 4mm; flex: 1.05; min-height: 0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/gaon_south_elev_render.png" alt="Gaon Ka Ghar South Elevation"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SOUTH ELEVATION (FRONT)</strong> · Otla verandah, covered balcony, brick-jaali gable</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/gaon_sec_aa_render.png" alt="Gaon Ka Ghar Section A-A"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SECTION A-A (E–W)</strong> · Sal king-post truss roof void, ridge +8.31 m, open chhat</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 5.2fr 4.3fr 2.5fr; gap: 4mm; flex: 0.95; min-height: 0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="svg/gaon_roof_plan_only.svg" alt="Gaon Ka Ghar AutoCAD Roof Plan 1:50"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>AUTOCAD ROOF PLAN</strong> · 1:2 pitch (26.6°), 600 overhang, 6 downpipes</span>
+        <span class="scale-tag">1:50 · DXF</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/gaon_sec_bb_render.png" alt="Gaon Ka Ghar Section B-B"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SECTION B-B (N–S)</strong> · Through stair shaft &amp; south verandah</span>
+        <span class="scale-tag">SCALE 1:50</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/gaon_sun_section.png" alt="Sun Angles at South Verandah"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SOLAR ANGLES</strong> · Jun/Dec</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">SOURCE: ROOF_PLAN_1_50.dxf & ROORKEE JURY SHEETS 01, 05</div>
+    <div class="ftr-r"><span class="pg-cur">13</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">04 / GAON KA GHAR · CAD TO FABRICATION</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">04 · CAD-TO-FABRICATION · PHYSICAL MODEL EXECUTION</div>
+      <div class="h2" style="font-size:15pt;">Exploded Axonometrics &amp; Laser-Cut MDF Models</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Direct translation from AutoCAD (<span class="mono">EXPLODED_VIEW.dxf</span> — 21,883 vector entities)
+      to physical fabrication: <strong>288 unique laser-cut parts</strong> nested across <strong>29 sheets</strong>
+      (1 mm card, 2–6 mm MDF) with <strong>80 interlocking tab-slot joints</strong> and a detachable roof lid.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 4.2fr 7.8fr; gap: 4mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="svg/gaon_exploded_house.svg" alt="Exploded House Axonometric CAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>EXPLODED HOUSE AXONOMETRIC</strong> · 5 detachable layers</span>
+        <span class="scale-tag">1:50 · DXF</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-rows: 1.05fr 0.95fr; gap: 3.5mm; min-height:0;">
+      <div class="plate">
+        <div class="plate-canvas tight">
+          <img src="svg/gaon_exploded_site.svg" alt="Site Model Axonometric CAD"/>
+        </div>
+        <div class="plate-bar">
+          <span><strong>SITE MODEL AXONOMETRIC</strong> · Full 58 × 27 m farmstead (1:100)</span>
+          <span class="scale-tag">1:100 · DXF</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; min-height:0;">
+        <div class="plate">
+          <div class="plate-canvas photo">
+            <img class="cover" src="assets/studio_11.jpeg" alt="Physical 1:50 House Model Perspective"/>
+          </div>
+          <div class="plate-bar"><span><strong>1:50 HOUSE</strong> · SE View</span></div>
+        </div>
+        <div class="plate">
+          <div class="plate-canvas photo">
+            <img class="cover" src="assets/studio_12.jpeg" alt="Physical 1:100 Site Model Plan"/>
+          </div>
+          <div class="plate-bar"><span><strong>1:100 SITE</strong> · Top View</span></div>
+        </div>
+        <div class="plate">
+          <div class="plate-canvas photo">
+            <img class="cover" src="assets/studio_13.jpeg" alt="Physical 1:100 Site Model Perspective"/>
+          </div>
+          <div class="plate-bar"><span><strong>FARMSTEAD</strong> · Context</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">SOURCE: EXPLODED_VIEW.dxf & LASER-CUT MDF MODELS (1:50 / 1:100)</div>
+    <div class="ftr-r"><span class="pg-cur">14</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page id="construction" ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">05 / BUILDING CONSTRUCTION & MATERIALS</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">05 · BUILDING CONSTRUCTION &amp; MATERIALS</div>
+      <div class="h2" style="font-size:15pt;">Sal King-Post Truss Assembly &amp; Masonry Systems</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Tectonic breakdown of the ventilated pitched roof system from <span class="mono">ROOF_PLAN_1_50.dxf</span>:
+      8 sal-wood king-post trusses spaced at 1.2–1.5 m centres supporting Mangalore clay tiles on timber
+      battens with 600 mm eaves overhang and hot-air gable exhaust.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 7.4fr 4.6fr; gap: 4.5mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="svg/gaon_roof_truss_exploded.svg" alt="Exploded Sal King-Post Truss Roof Assembly CAD"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>EXPLODED ROOF STRUCTURE (CAD)</strong> · King-post trusses, ridge, purlins, gable jaali &amp; tile planes</span>
+        <span class="scale-tag">DXF · 3,126 ENTITIES</span>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; justify-content:space-between; gap:3mm; min-height:0;">
+      <div style="background: var(--paper); border: 0.5pt solid var(--rule); padding: 3.5mm 4mm;">
+        <div class="h3" style="color:var(--terra);">Material &amp; Construction Specification</div>
+        <table class="spec-table">
+          <thead><tr><th>Element</th><th>Specification</th></tr></thead>
+          <tbody>
+            <tr><td><strong>External Walls</strong></td><td>230 mm load-bearing brick masonry, earth-tone plaster finish</td></tr>
+            <tr><td><strong>Partitions</strong></td><td>115 mm brick masonry partitions</td></tr>
+            <tr><td><strong>Plinth &amp; Damp</strong></td><td>600 mm raised brick plinth for flood &amp; damp protection</td></tr>
+            <tr><td><strong>RCC Frame</strong></td><td>230 sq. (GF) / 200 sq. (FF) columns; 150 mm RCC slab</td></tr>
+            <tr><td><strong>Roof Structure</strong></td><td>8 Sal-wood king-post trusses, 1:2 (26.6°) pitch, 600 overhang</td></tr>
+            <tr><td><strong>Roof Cladding</strong></td><td>Mangalore clay tiles over ventilated air cavity</td></tr>
+            <tr><td><strong>Solar Screens</strong></td><td>115 mm staggered-void brick jaali (stair, west screen, gables)</td></tr>
+            <tr><td><strong>Site Paving</strong></td><td>4.0 m permeable brick kharanja driveway</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="plate" style="flex:1;">
+        <div class="plate-canvas photo">
+          <img class="cover" src="assets/studio_14.jpeg" alt="Physical Model Facade Elevation showing Brick Jaali and Plinth"/>
+        </div>
+        <div class="plate-bar">
+          <span><strong>TECTONIC STUDY</strong> · Plinth, colonnade &amp; gable truss</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">TIMBER TRUSS FRAMING, LOAD-BEARING BRICK & PASSIVE ENVELOPE</div>
+    <div class="ftr-r"><span class="pg-cur">15</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">05 / BUILDING CONSTRUCTION · TIMBER JOINERY</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">05 · STRUCTURAL SYSTEMS &amp; HISTORICAL TECTONICS</div>
+      <div class="h2" style="font-size:15pt;">Interlocking Timber Joinery &amp; Roof Typologies</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Analytical hand-drawn structural studies examining nail-free interlocking timber engineering:
+      the <strong>Dougong (斗拱)</strong> cantilevered corbel bracket system, post-and-beam load transfer,
+      eave overhang geometry, and classical structural orders.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 0.9fr; gap: 3.8mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_15.jpeg" alt="Dougong Bracket System Drawing"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>DOUGONG (斗拱)</strong> · Corbel Bracket Joinery</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_16.jpeg" alt="Traditional Timber Frame Structural System"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>TIMBER FRAME</strong> · Post-and-Beam Load Path</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_17.jpeg" alt="Roof Forms and Architectural Details"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>ROOF TYPOLOGIES</strong> · Hip, Gable &amp; Double-Eave</span>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:3.5mm; min-height:0;">
+      <div class="plate" style="flex:1;">
+        <div class="plate-canvas photo">
+          <img class="cover" src="assets/studio_18.jpeg" alt="Classical Parthenon Scale Model"/>
+        </div>
+        <div class="plate-bar"><span><strong>CLASSICAL ORDER</strong> · Model</span></div>
+      </div>
+      <div style="background: var(--warm-card); padding: 3mm; border-left: 2pt solid var(--terra);">
+        <div class="h3" style="margin-bottom:1mm;">Tectonic Takeaway</div>
+        <div class="small" style="font-size:7pt;">
+          Studying interlocking wooden brackets and classical trabeation reinforces how seismic resilience, eave shading, and structural honesty emerge directly from joinery.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">HAND-DRAWN STRUCTURAL ANALYSIS & CLASSICAL MODEL STUDY</div>
+    <div class="ftr-r"><span class="pg-cur">16</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">06 / ARCHITECTURAL REPRESENTATION</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">06 · ARCHITECTURAL REPRESENTATION &amp; MEASURED DRAWING</div>
+      <div class="h2" style="font-size:15pt;">Vernacular Narratives — Rural Dwelling Documentation</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      On-site measured drawing and ink perspective documentation of an existing North Indian rural
+      homestead (<em>Fauji's House</em>): Main House, Guest House, courtyard verandah, and sectional
+      relationships drafted manually with crisp architectural line weight.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3.8mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/vernacular_cover.jpg" alt="Vernacular Narratives Ink Perspective"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>VERNACULAR NARRATIVES</strong> · Courtyard &amp; Stairway Ink Perspective</span>
+        <span class="scale-tag">HAND INK</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_19.jpeg" alt="Main House Measured Plan and Elevation"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>MAIN HOUSE</strong> · Measured Plans, Room Schedule &amp; Perspective</span>
+        <span class="scale-tag">MEASURED</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_20.jpeg" alt="Guest House Measured Plan and Perspective"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>GUEST HOUSE</strong> · Measured Plan, Elevation &amp; Courtyard Edge</span>
+        <span class="scale-tag">MEASURED</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_21.jpeg" alt="Main House and Guest House Elevations and Sections"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>ELEVATIONS &amp; SECTIONS</strong> · Main House &amp; Guest House Orthographics</span>
+        <span class="scale-tag">ORTHOGRAPHIC</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">VERNACULAR NARRATIVES · MEASURED DOCUMENTATION OF A RURAL DWELLING</div>
+    <div class="ftr-r"><span class="pg-cur">17</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">06 / ARCHITECTURAL REPRESENTATION · SKETCHES</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">06 · ARCHITECTURAL REPRESENTATION · OBSERVATIONAL DRAWING</div>
+      <div class="h2" style="font-size:15pt;">Ink Perspectives, Typological Studies &amp; Visual Composition</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Freehand ink linework exploring light, shade, texture, and architectural character—from
+      rural outbuildings (cow shed &amp; village pool) to multi-tier timber pagodas and classical
+      landscape pavilions.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 4.5fr 2.6fr 2.6fr 2.3fr; gap: 3.8mm; flex:1; min-height:0;">
+    <div style="display:grid; grid-template-rows: 1fr 1fr; gap: 3.5mm; min-height:0;">
+      <div class="plate">
+        <div class="plate-canvas tight">
+          <img src="assets/studio_22.jpeg" alt="Cow Shed and Swimming Pool Ink Drawing"/>
+        </div>
+        <div class="plate-bar">
+          <span><strong>COW SHED &amp; POOL</strong> · Rural Outbuilding Study</span>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="plate-canvas tight">
+          <img src="assets/vernacular_sketches.jpg" alt="Observational Rural Life Sketches"/>
+        </div>
+        <div class="plate-bar">
+          <span><strong>OBSERVATIONAL SKETCHES</strong> · Rural Context</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_23.jpeg" alt="The Pagoda Ink Elevation and Plan Study"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>THE PAGODA</strong> · Elevation &amp; Plans</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_24.jpeg" alt="Chinese Gardens and Pavilions Ink Study"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>GARDENS &amp; PAVILIONS</strong> · Landscape</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_25.jpeg" alt="Oriental Architecture Cover Ink Illustration"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>FOLIO ART</strong> · Ink Wash</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">FREEHAND INK PERSPECTIVES & TYPOLOGICAL ILLUSTRATIONS</div>
+    <div class="ftr-r"><span class="pg-cur">18</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page id="cad-standards" ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">07 / DIGITAL SKILLS & CAD STANDARDS</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.5mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">07 · DIGITAL SKILLS &amp; CAD DOCUMENTATION STANDARDS</div>
+      <div class="h2" style="font-size:15pt;">AutoCAD Workflow, Layer Architecture &amp; QC Audit</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Built for professional CAD environments: every drawing set is structured in 1:1 millimetre
+      model space with standardised layer naming, closed <span class="mono">LWPOLYLINE</span> contours,
+      and automated geometric verification before plotting or CNC/laser fabrication.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 5.2fr 6.8fr; gap: 4.5mm; flex:1; min-height:0;">
+    <div style="display:flex; flex-direction:column; justify-content:space-between; gap:3.5mm; min-height:0;">
+      <div style="background: var(--paper); border: 0.5pt solid var(--rule); padding: 4mm;">
+        <div class="h3" style="color:var(--terra);">Verified Software Stack</div>
+        <table class="spec-table">
+          <thead><tr><th>Software</th><th>Level</th><th>Studio Application</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td><strong>AutoCAD</strong></td><td>Primary</td><td>1:50/1:100 working plans, sections, elevations, DXF laser-cut nesting</td></tr>
+            <tr><td><strong>Adobe Photoshop</strong></td><td>Proficient</td><td>Sheet post-production, materiality, portfolio &amp; jury boards</td></tr>
+            <tr><td><strong>Adobe Illustrator</strong></td><td>Proficient</td><td>Vector diagrams, climate charts, zoning &amp; editorial layouts</td></tr>
+            <tr><td><strong>SketchUp</strong></td><td>Basic</td><td>Massing studies, daylight checks &amp; orthographic 3D views</td></tr>
+            <tr><td><strong>Autodesk Revit</strong></td><td>Basic</td><td>Foundational BIM modelling &amp; schedule exploration</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="background: #1B1A18; color: #F6F4EF; padding: 4mm; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="kicker" style="color:#D27958;">AUTOMATED DXF QUALITY CONTROL (GAON KA GHAR)</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 2mm;">
+            <div><div style="font-size:15pt; font-weight:700; color:#FFF;">36 DXFs</div><div class="small" style="color:#B9B2A8;">R2010/AC1024 · 0 Errors</div></div>
+            <div><div style="font-size:15pt; font-weight:700; color:#FFF;">288 Parts</div><div class="small" style="color:#B9B2A8;">Nested across 29 sheets</div></div>
+            <div><div style="font-size:15pt; font-weight:700; color:#FFF;">80 Joints</div><div class="small" style="color:#B9B2A8;">3D tab-slot verified (+0.10 mm)</div></div>
+            <div><div style="font-size:15pt; font-weight:700; color:#FFF;">35 Openings</div><div class="small" style="color:#B9B2A8;">100% schedule matched</div></div>
+          </div>
+        </div>
+        <div class="mono" style="color:#A69F95; border-top:0.4pt solid #3E3B37; padding-top:2mm;">
+          UNITS: MILLIMETRES (1:1) · CUT GEOMETRY: CLOSED LWPOLYLINE ONLY
+        </div>
+      </div>
+    </div>
+
+    <div style="background: var(--paper); border: 0.5pt solid var(--rule); padding: 4mm; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="h3" style="color:var(--terra);">Standardised CAD Layer Hierarchy (Project 04 — 16-Layer System)</div>
+        <table class="spec-table">
+          <thead><tr><th>Layer Code</th><th>Architectural Scope</th><th>Plot / Output Role</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">00_REFERENCE</td><td>Structural grids (A–D / V–3), north arrows, title blocks</td><td>Fine reference linework</td></tr>
+            <tr><td class="mono">01_SITE_BOUNDARY</td><td>1,246 m² plot perimeter &amp; 6.0 m village road edge</td><td>Heavy boundary profile</td></tr>
+            <tr><td class="mono">02_SETBACK</td><td>Buildable envelope (N 4.50, W 3.00, E 6.89, S 6.27 m)</td><td>Dashed terracotta overlay</td></tr>
+            <tr><td class="mono">03_GROUND_FLOOR</td><td>GF layout, plinth steps, otla verandah &amp; furniture</td><td>Medium architectural weight</td></tr>
+            <tr><td class="mono">04_FIRST_FLOOR</td><td>FF rooms, balcony, 68.4 m² open chhat &amp; parapets</td><td>Medium architectural weight</td></tr>
+            <tr><td class="mono">05_ROOF</td><td>1:2 Mangalore tile roof plane, ridge &amp; 600 mm eaves</td><td>Overhead / roof linework</td></tr>
+            <tr><td class="mono">06_WALL_CUT</td><td>230 mm external brick &amp; 115 mm partition cut walls</td><td>Heavy charcoal cut + poche</td></tr>
+            <tr><td class="mono">07_DOOR_WINDOW_CUT</td><td>35 door/window openings, swings, frames &amp; jaalis</td><td>Precision joinery weight</td></tr>
+            <tr><td class="mono">11_STAIRCASE</td><td>22-riser dog-leg stair (150 R / 270 T, landing +1650)</td><td>Medium cut + direction arrow</td></tr>
+            <tr><td class="mono">12_LANDSCAPE</td><td>Retained &amp; proposed trees, 4 kyari kitchen-garden beds</td><td>Muted sage site layer</td></tr>
+            <tr><td class="mono">13_DRAINAGE</td><td>6 downpipes, 3 recharge pits, septic/soak &amp; greywater</td><td>Services dashed linework</td></tr>
+            <tr><td class="mono">14_PART_NUMBERS</td><td>223 engraved part IDs for 1:50 / 1:100 laser cutting</td><td>Engrave / annotation layer</td></tr>
+            <tr><td class="mono">15_DIMENSIONS</td><td>Chain &amp; overall metric dimensions, datum elevations</td><td>Light warm-grey dimensioning</td></tr>
+            <tr><td class="mono">16_ASSEMBLY_REF</td><td>Furniture layouts, exploded axonometric assembly lines</td><td>Reference / non-cut layer</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">AUTOCAD LAYER ARCHITECTURE · VERIFIED SOFTWARE MATRIX</div>
+    <div class="ftr-r"><span class="pg-cur">19</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">07 / DIGITAL SKILLS · 3D VISUALISATION</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">07 · DIGITAL 3D VISUALISATION &amp; MODEL COORDINATION</div>
+      <div class="h2" style="font-size:15pt;">3D Massing, Interior Cutaways &amp; Site Assembly</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Digital 3D visualisations derived directly from the 1:50 house and 1:100 site CAD geometry
+      (<span class="mono">FINAL_MODEL_REFERENCE.pdf</span>), used to test roof overhangs, brick-jaali
+      shadow patterns, interior circulation, and detachable structural assembly prior to laser cutting.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3.8mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/model_3d_se.png" alt="3D South-East Perspective Render"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>EXTERIOR MASSING (SE VIEW)</strong> · Deep 2.7 m verandah, gable jaali &amp; east otla</span>
+        <span class="scale-tag">1:50 MODEL</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/model_3d_exploded.png" alt="3D Exploded Structural Assembly"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>EXPLODED 3D ASSEMBLY</strong> · Plinth / GF / FF slab / FF walls / detachable roof</span>
+        <span class="scale-tag">TECTONIC</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/model_3d_interior.png" alt="3D Cutaway First Floor Interior"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>ROOF-REMOVED CUTAWAY</strong> · First floor rooms, stair void &amp; open chhat</span>
+        <span class="scale-tag">INTERIOR</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/model_3d_site.png" alt="3D 1:100 Farmstead Site Model"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>1:100 FARMSTEAD SITE MODEL</strong> · House, sabzi bari, kund, gaushala &amp; drive</span>
+        <span class="scale-tag">1:100 SITE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">SOURCE: FINAL_MODEL_REFERENCE.pdf · 3D CAD COORDINATION</div>
+    <div class="ftr-r"><span class="pg-cur">20</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">08 / STUDIO CRAFT & PROCESS</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">08 · CREATIVE EXPLORATION &amp; STUDIO CRAFT</div>
+      <div class="h2" style="font-size:15pt;">Physical Model Craft, Jury Presentation &amp; Process</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Hands-on studio documentation capturing the transition from digital drafting to physical
+      craftsmanship—assembling laser-cut MDF components, testing interior lighting in scale models,
+      and presenting work during IIT Roorkee architectural studio juries.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 4.5fr 4.5fr 3fr; gap: 4mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas photo">
+        <img class="cover" src="assets/studio_26.jpeg" alt="1:50 Laser-Cut Rural House Model Close-up"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>1:50 MDF HOUSE MODEL</strong> · Verandah &amp; gable craftsmanship</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas photo">
+        <img class="cover" src="assets/studio_27.jpeg" alt="Interior Scale Model Lighting Study"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>INTERIOR LIGHT STUDY</strong> · Café scale model daylighting</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-rows: 1fr 1fr; gap: 3.5mm; min-height:0;">
+      <div class="plate">
+        <div class="plate-canvas photo">
+          <img class="cover" src="assets/studio_28.jpeg" alt="IIT Roorkee Studio Jury Presentation"/>
+        </div>
+        <div class="plate-bar"><span><strong>STUDIO JURY</strong> · IIT Roorkee</span></div>
+      </div>
+      <div class="plate">
+        <div class="plate-canvas photo">
+          <img class="cover" src="assets/studio_29.jpeg" alt="Classical Column Capital Model Study"/>
+        </div>
+        <div class="plate-bar"><span><strong>COLUMN CAPITAL</strong> · Model</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">PHYSICAL MODEL MAKING & JURY DOCUMENTATION · IIT ROORKEE</div>
+    <div class="ftr-r"><span class="pg-cur">21</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">08 / PHOTOGRAPHY & CREATIVE EXPLORATION</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">08 · PHOTOGRAPHY &amp; OBSERVATIONAL EYE</div>
+      <div class="h2" style="font-size:15pt;">Mountain, Landscape &amp; Architectural Photography</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Personal visual exploration across Himalayan treks, nature, and cultural travel (aligned with
+      CV interests). <strong>Authenticity Notice:</strong> Original student photographs were not
+      included in the source folder—clean editorial frames are reserved below for direct insertion
+      without stock imagery.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 4mm; flex:1; min-height:0;">
+    <div class="placeholder-box">
+      <div class="ph-code">[ PLACEHOLDER 01 · HERO FRAME ]</div>
+      <div class="ph-title">Mountain &amp; Himalayan Landscape Study</div>
+      <div class="ph-sub">Insert original high-resolution photograph (3:4 or 4:5 portrait) capturing topography, light, and atmospheric scale from trekking / travel.</div>
+      <div class="mono" style="margin-top:3mm; color:var(--light);">RECOMMENDED: 300 DPI · LOCATION + DATE CAPTION</div>
+    </div>
+
+    <div style="display:grid; grid-template-rows: 1fr 1fr; gap: 4mm; min-height:0;">
+      <div class="placeholder-box">
+        <div class="ph-code">[ PLACEHOLDER 02 · WIDE ARCHITECTURAL FRAME ]</div>
+        <div class="ph-title">Vernacular / Heritage Streetscape or Campus Architecture</div>
+        <div class="ph-sub">Insert original architectural photograph (16:9 or 3:2 landscape) studying shadow, material patina, or spatial threshold.</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 4mm; min-height:0;">
+        <div class="placeholder-box">
+          <div class="ph-code">[ PLACEHOLDER 03 ]</div>
+          <div class="ph-title">Nature &amp; Texture Detail</div>
+          <div class="ph-sub">Insert original close-up study of stone, timber, foliage, or light.</div>
+        </div>
+        <div class="placeholder-box">
+          <div class="ph-code">[ PLACEHOLDER 04 ]</div>
+          <div class="ph-title">Travel / Cultural Study</div>
+          <div class="ph-sub">Insert original observational photograph from field travel.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">RESERVED PLACEHOLDER GALLERY — ZERO STOCK IMAGERY</div>
+    <div class="ftr-r"><span class="pg-cur">22</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">09 / ACADEMIC & TYPOLOGY RESEARCH</div>
+  </header>
+  <main class="content">
+    
+<div style="display:flex; flex-direction:column; height:100%; gap:3.2mm;">
+  <div style="display:grid; grid-template-columns: 5.5fr 6.5fr; gap: 6mm; align-items: end; flex-shrink:0;">
+    <div>
+      <div class="kicker">09 · ARCHITECTURAL HISTORY &amp; TYPOLOGY RESEARCH</div>
+      <div class="h2" style="font-size:15pt;">Oriental Architecture — Courtyard &amp; Axial Planning</div>
+    </div>
+    <div class="small" style="color:#383632;">
+      Comparative academic research at IIT Roorkee (Team: K. Trishanth Naik, Shubham Rawat, M. Sadique)
+      investigating traditional Chinese residential courtyards (<em>Siheyuan</em>), imperial axial
+      hierarchy (<em>The Forbidden City</em>), and climate-adapted regional roof profiles.
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; flex:1; min-height:0;">
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_30.jpeg" alt="Courtyard Architecture and Residential Planning"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>SIHEYUAN COURTYARD</strong> · Residential Planning &amp; Hierarchy</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_31.jpeg" alt="The Forbidden City Master Plan and Elevation"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>THE FORBIDDEN CITY</strong> · Inner/Outer Court Axial Master Plan</span>
+      </div>
+    </div>
+
+    <div class="plate">
+      <div class="plate-canvas tight">
+        <img src="assets/studio_32.jpeg" alt="Chinese Architecture Regional Overview"/>
+      </div>
+      <div class="plate-bar">
+        <span><strong>REGIONAL OVERVIEW</strong> · Climate, Geography &amp; Form</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: var(--warm-card); border-left: 2pt solid var(--terra); padding: 2.2mm 4mm; flex-shrink:0; display:flex; justify-content:space-between; align-items:center;">
+    <div class="small" style="color:var(--ink);">
+      <strong>Research Synthesis:</strong> Examining north–south orientation, inward-looking courtyard privacy, and stepped threshold sequences directly informed the spatial zoning of <em>Gaon Ka Ghar</em> (Roorkee).
+    </div>
+    <div class="mono" style="color:var(--terra); margin-left:4mm; white-space:nowrap;">IIT ROORKEE · RESEARCH</div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">ORIENTAL ARCHITECTURE & COURTYARD PLANNING STUDIES</div>
+    <div class="ftr-r"><span class="pg-cur">23</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+<section class="page id="contact" ">
+  <header class="hdr">
+    <div class="hdr-l">TRISHANTH NAIK KATROVATH <span class="sep">/</span> ARCHITECTURAL PORTFOLIO 2026–27</div>
+    <div class="hdr-r">10 / CONTACT & CLOSING</div>
+  </header>
+  <main class="content">
+    
+<div class="final-wrap">
+  <div class="final-left">
+    <div>
+      <div class="kicker">10 · CLOSING &amp; INTERNSHIP INQUIRY</div>
+      <div class="h1" style="font-size:24pt; margin-bottom: 3mm;">Thank You for<br/>Reviewing My Work.</div>
+      <div class="rule-terra" style="width:20mm;"></div>
+      <p class="lead" style="max-width: 135mm; margin-bottom: 5mm;">
+        I am eager to join an established architecture practice or CAD-focused design studio
+        as an architectural intern—bringing disciplined 2D AutoCAD drafting, technical clarity,
+        physical model-making craft, and a strong willingness to learn from experienced mentors.
+      </p>
+      <p class="small" style="max-width: 130mm;">
+        Full AutoCAD <span class="mono">.dxf</span> / <span class="mono">.dwg</span> working files,
+        A1 jury presentation sheets, and laser-cutting schedules are available upon request during
+        interview discussions.
+      </p>
+    </div>
+
+    <div style="border-top: 0.5pt solid var(--rule); padding-top: 4mm; display:grid; grid-template-columns: 1fr 1fr; gap: 4mm;">
+      <div class="small">
+        <strong style="color:var(--ink);">Portfolio Specifications</strong><br/>
+        A4 Landscape (297 × 210 mm) · 24 Pages<br/>
+        Vector CAD Plates + Original Student Works
+      </div>
+      <div class="small">
+        <strong style="color:var(--ink);">Academic Affiliation</strong><br/>
+        Department of Architecture &amp; Planning<br/>
+        Indian Institute of Technology Roorkee
+      </div>
+    </div>
+  </div>
+
+  <div class="final-right">
+    <div>
+      <div class="kicker" style="color:#D27958;">CONTACT DETAILS</div>
+      <div style="font-family:var(--font-disp); font-size:16pt; font-weight:700; color:#FFFFFF; line-height:1.15; margin-bottom: 5mm;">
+        Trishanth Naik<br/>Katrovath
+      </div>
+      <div style="border-top:0.5pt solid #3E3B37; padding-top:4mm; font-size:8.2pt; line-height:1.9; color:#DDD7CE;">
+        <div style="color:#9B958C; font-size:6.5pt; letter-spacing:0.15em; text-transform:uppercase;">Email</div>
+        <div style="color:#FFFFFF; font-weight:600; margin-bottom:2.5mm;">k.trishanthnaik@gmail.com</div>
+
+        <div style="color:#9B958C; font-size:6.5pt; letter-spacing:0.15em; text-transform:uppercase;">Phone</div>
+        <div style="color:#FFFFFF; font-weight:600; margin-bottom:2.5mm;">+91 7013449690</div>
+
+        <div style="color:#9B958C; font-size:6.5pt; letter-spacing:0.15em; text-transform:uppercase;">Location</div>
+        <div style="color:#FFFFFF; margin-bottom:2.5mm;">IIT Roorkee, Uttarakhand<br/>Hyderabad, Telangana</div>
+      </div>
+    </div>
+
+    <div style="border-top:0.5pt solid #3E3B37; padding-top:3.5mm; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:#9B958C;">
+      ARCHITECTURAL PORTFOLIO · 2026–27<br/>
+      <span style="color:#D27958;">CAD &amp; TECHNICAL DOCUMENTATION EDITION</span>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="ftr">
+    <div class="ftr-l">B.ARCH (2ND YEAR) · IIT ROORKEE</div>
+    <div class="ftr-c">TRISHANTH NAIK KATROVATH · IIT ROORKEE</div>
+    <div class="ftr-r"><span class="pg-cur">24</span> <span class="pg-tot">/ 24</span></div>
+  </footer>
+</section>
+
+
+<script>
+function fitPages() {
+  const pageW = 1122.52; // 297mm at 96dpi
+  const avail = window.innerWidth - 32;
+  const pages = document.querySelectorAll('.page');
+  if (avail < pageW) {
+    const s = avail / pageW;
+    const h = 793.7 * s; // 210mm * scale
+    pages.forEach(p => {
+      p.style.transform = `scale(${s})`;
+      p.style.marginBottom = `${h - 793.7}px`;
+    });
+  } else {
+    pages.forEach(p => {
+      p.style.transform = '';
+      p.style.marginBottom = '';
+    });
+  }
+}
+window.addEventListener('resize', fitPages);
+window.addEventListener('load', fitPages);
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.page').forEach(p => { p.style.transform = ''; p.style.marginBottom = ''; });
+});
+window.addEventListener('afterprint', fitPages);
+</script>
+</body>
+</html>
